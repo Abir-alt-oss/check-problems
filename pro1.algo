@@ -1,0 +1,58 @@
+program SumDistinctElements;
+
+uses crt;
+
+
+// Program to compute the sum of elements that are    }
+// unique to each of two sets.                        }
+
+var
+  A, B: array[1..100] of Integer;  { Arrays to store the two sets }
+  n, m, i, j, sum: Integer;
+  found: Boolean;
+
+begin
+  clrscr;
+
+  { Read sizes of the sets }
+  write('Enter number of elements in set 1: ');
+  readln(n);
+  write('Enter number of elements in set 2: ');
+  readln(m);
+
+  { Read elements for set 1 }
+  writeln('Enter elements of set 1:');
+  for i := 1 to n do
+    read(A[i]);
+
+  { Read elements for set 2 }
+  writeln('Enter elements of set 2:');
+  for i := 1 to m do
+    read(B[i]);
+
+  sum := 0;
+
+  { Add elements from A not in B }
+  for i := 1 to n do
+  begin
+    found := false;
+    for j := 1 to m do
+      if A[i] = B[j] then
+        found := true;
+    if not found then
+      sum := sum + A[i];
+  end;
+
+  { Add elements from B not in A }
+  for j := 1 to m do
+  begin
+    found := false;
+    for i := 1 to n do
+      if B[j] = A[i] then
+        found := true;
+    if not found then
+      sum := sum + B[j];
+  end;
+
+  writeln('Sum of distinct elements: ', sum);
+end.

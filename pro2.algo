@@ -1,0 +1,55 @@
+program DotProductCheck;
+
+uses crt;
+
+const
+  MAX = 100;
+
+type
+  TVector = array[1..MAX] of Real;
+
+var
+  v1, v2: TVector;
+  n, p, k, i: Integer;
+  ps: Real;
+
+
+// Procedure to compute the dot product of two vectors }
+
+procedure dot_product(var v1, v2: TVector; n: Integer; var ps: Real);
+var
+  i: Integer;
+begin
+  ps := 0;
+  for i := 1 to n do
+    ps := ps + v1[i] * v2[i];
+end;
+
+begin
+  clrscr;
+
+  write('Enter number of vector pairs: ');
+  readln(p);
+  write('Enter dimension of vectors: ');
+  readln(n);
+
+  for k := 1 to p do
+  begin
+    writeln('Enter elements of vector v1 for pair ', k, ':');
+    for i := 1 to n do
+      read(v1[i]);
+
+    writeln('Enter elements of vector v2 for pair ', k, ':');
+    for i := 1 to n do
+      read(v2[i]);
+
+    { Compute dot product }
+    dot_product(v1, v2, n, ps);
+
+    { Check orthogonality }
+    if ps = 0 then
+      writeln('Pair ', k, ' is orthogonal')
+    else
+      writeln('Pair ', k, ' is not orthogonal');
+  end;
+end.
